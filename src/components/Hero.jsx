@@ -50,9 +50,14 @@ export default function Hero() {
           transition={{ duration: 0.8, ease, delay: 0.45 }}
         >
           <p className={styles.line2}>{hero.line}</p>
-          <LetsTalkButton size="lg" topic="Free mockup">
-            {hero.button}
-          </LetsTalkButton>
+          <div className={styles.actions}>
+            <LetsTalkButton size="lg" topic="Free mockup">
+              {hero.button}
+            </LetsTalkButton>
+            <a className={styles.secondary} href="#pricing">
+              {hero.secondary}
+            </a>
+          </div>
         </motion.div>
       </div>
     </section>

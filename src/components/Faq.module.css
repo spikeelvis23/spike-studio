@@ -14,14 +14,122 @@
   gap: var(--s-6);
 }
 
-.sideBottom {
+/* "Ask me anything" card */
+.ask {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: var(--s-4);
-  font-size: 18px;
-  line-height: 28px;
-  max-width: 34ch;
+  gap: var(--s-2);
+  padding: var(--s-5);
+  background: var(--white);
+  border: 3px solid var(--ink);
+  border-radius: 24px;
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.askTitle {
+  margin-bottom: var(--s-2);
+  font-size: clamp(1.75rem, 6vw, 2.25rem);
+}
+
+.label {
+  display: block;
+  margin-top: var(--s-2);
+  margin-bottom: var(--s-1);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+}
+
+.optional {
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.field {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--s-3) var(--s-4);
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  font: inherit;
+  font-size: 16px;
+}
+
+textarea.field {
+  resize: vertical;
+}
+
+.field:focus-visible {
+  background: var(--white);
+}
+
+.field[aria-invalid='true'] {
+  border-color: #c4281c;
+}
+
+.error {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  color: #c4281c;
+}
+
+.row {
+  display: grid;
+  gap: 0 var(--s-3);
+}
+
+.send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  align-self: flex-start;
+  min-height: 48px;
+  margin-top: var(--s-3);
+  padding: var(--s-3) var(--s-5);
+  background: var(--ink);
+  color: var(--white);
+  border: 0;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  transition:
+    transform 0.3s var(--ease),
+    background-color 0.3s var(--ease);
+}
+
+.send:hover {
+  background: #262b45;
+  transform: translateY(-2px);
+}
+
+.send:active {
+  transform: scale(0.98);
+}
+
+.send svg {
+  width: 20px;
+  height: 20px;
+}
+
+.status {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.status:empty {
+  display: none;
+}
+
+@media (min-width: 520px) {
+  .row {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 .list {
@@ -130,18 +238,22 @@
     align-items: start;
   }
 
-  .side {
-    position: sticky;
-    top: 120px;
-  }
-
   .toggle {
     font-size: 24px;
     line-height: 32px;
   }
+
+  /* Side by side, the heading has to fit its narrower column */
+  .side h2 {
+    font-size: clamp(3rem, 5vw, 4.5rem);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .send:hover {
+    transform: none;
+  }
+
   .icon,
   .icon::before,
   .icon::after {

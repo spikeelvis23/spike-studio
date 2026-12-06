@@ -38,7 +38,8 @@
 }
 
 .title {
-  font-size: clamp(3.25rem, 14.5vw, 11rem);
+  /* min(..., 12svh) keeps the headline short enough that the button shows on laptops */
+  font-size: clamp(3.25rem, min(14.5vw, 12svh), 11rem);
   line-height: 0.88;
 }
 
@@ -65,10 +66,33 @@
 }
 
 .line2 {
-  max-width: 34ch;
+  max-width: 44ch;
   font-size: 18px;
   line-height: 28px;
   opacity: 0.92;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-5);
+}
+
+/* "See pricing" text link next to the main button */
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  font-weight: 700;
+  font-size: 18px;
+  text-decoration: none;
+  border-bottom: 2px solid var(--tangerine);
+  transition: color 0.3s var(--ease);
+}
+
+.secondary:hover {
+  color: var(--tangerine);
 }
 
 @media (min-width: 800px) {

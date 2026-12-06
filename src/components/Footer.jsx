@@ -1,4 +1,4 @@
-import { email, socials, footerTagline } from '../content.js'
+import { email, socials, footerLine, footerTagline } from '../content.js'
 import LetsTalkButton from './LetsTalkButton.jsx'
 import styles from './Footer.module.css'
 
@@ -7,7 +7,7 @@ export default function Footer() {
     <footer className={styles.footer}>
       <div className={`container ${styles.inner}`}>
         <div className={styles.cta}>
-          <p className={styles.big}>Got a business? Let’s get it online.</p>
+          <p className={styles.big}>{footerLine}</p>
           <LetsTalkButton size="lg" topic="Free mockup" />
         </div>
 

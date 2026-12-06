@@ -1,0 +1,273 @@
+/* Dark see-through layer behind the preview window */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 210;
+  display: flex;
+  padding: var(--s-4);
+  background: rgba(20, 24, 43, 0.72);
+}
+
+.sentinel {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  background: var(--white);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 24px;
+  box-shadow: 10px 10px 0 var(--tangerine);
+  overflow: hidden;
+}
+
+/* Top bar: name, Desktop/Phone toggle, buttons */
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3) var(--s-4);
+  padding: var(--s-3) var(--s-4);
+  border-bottom: 3px solid var(--ink);
+}
+
+.titleWrap {
+  flex: 1 1 160px;
+}
+
+.kind {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--cobalt);
+}
+
+.title {
+  font-size: clamp(1.25rem, 4vw, 1.75rem);
+  line-height: 1;
+}
+
+.toggle {
+  display: inline-flex;
+  padding: var(--s-1);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+}
+
+.toggleBtn {
+  min-height: 40px;
+  padding: var(--s-2) var(--s-4);
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition:
+    background-color 0.3s var(--ease),
+    color 0.3s var(--ease);
+}
+
+.toggleOn {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.newTab,
+.close {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 44px;
+  padding: var(--s-2) var(--s-4);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.3s var(--ease),
+    color 0.3s var(--ease);
+}
+
+.newTab {
+  background: transparent;
+}
+
+.newTab:hover {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.close {
+  background: var(--tangerine);
+}
+
+.close:hover {
+  background: #ff825c;
+}
+
+.close svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* The area the site sits in */
+.stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: var(--s-3);
+  background: var(--paper);
+}
+
+.frameWrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--white);
+  border: 2px solid var(--line);
+  transition: width 0.45s var(--ease);
+}
+
+/* Phone size: a 390px wide frame in the middle */
+.phone {
+  /* 390px of screen + the 8px border on each side */
+  width: calc(390px + 16px);
+  max-width: 100%;
+  border: 8px solid #0b0d18;
+  border-radius: 32px;
+}
+
+.frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-3);
+  background: var(--white);
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 4px solid var(--line);
+  border-top-color: var(--tangerine);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* "Try it live" layer on top of a screenshot */
+.tryLive {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: rgba(20, 24, 43, 0.55);
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 0.3s var(--ease);
+}
+
+.tryLive:hover,
+.tryLive:focus-visible {
+  opacity: 1;
+}
+
+.tryLive:focus-visible {
+  outline-offset: -4px;
+}
+
+.tryPill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: var(--s-3) var(--s-5);
+  background: var(--tangerine);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 16px;
+  transform: translateY(8px);
+  transition: transform 0.3s var(--ease);
+}
+
+.tryLive:hover .tryPill,
+.tryLive:focus-visible .tryPill {
+  transform: none;
+}
+
+/* Phones: the window fills the screen */
+@media (max-width: 640px) {
+  .backdrop {
+    padding: 0;
+  }
+
+  .panel {
+    border-radius: 0;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .stage {
+    padding: var(--s-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frameWrap,
+  .tryLive,
+  .tryPill {
+    transition: none;
+  }
+
+  .tryPill {
+    transform: none;
+  }
+
+  .spinner {
+    animation-duration: 2.4s;
+  }
+}

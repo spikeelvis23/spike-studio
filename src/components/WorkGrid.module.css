@@ -32,7 +32,9 @@
 }
 
 a.card:hover,
-button.card:hover {
+button.card:hover,
+.live:hover,
+.live:focus-within {
   transform: translate(-3px, -3px);
   box-shadow: 6px 6px 0 var(--cobalt);
 }
@@ -47,6 +49,7 @@ button.card:active {
 }
 
 .thumb {
+  position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
   border-bottom: 3px solid var(--ink);
@@ -95,6 +98,29 @@ button.card:active {
 .cta {
   margin-top: var(--s-3);
   font-weight: 700;
+}
+
+/* "View the live sample" button on sample cards */
+.live {
+  cursor: default;
+}
+
+.ctaBtn {
+  align-self: flex-start;
+  margin-top: var(--s-3);
+  min-height: 44px;
+  padding: var(--s-2) 0;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid var(--tangerine);
+  font-weight: 700;
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ctaBtn:hover {
+  color: var(--cobalt);
 }
 
 .soon {
@@ -147,7 +173,9 @@ button.yours:hover {
 
 @media (prefers-reduced-motion: reduce) {
   a.card:hover,
-  button.card:hover {
+  button.card:hover,
+  .live:hover,
+  .live:focus-within {
     transform: none;
   }
 }

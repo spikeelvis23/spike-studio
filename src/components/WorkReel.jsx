@@ -1,6 +1,8 @@
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion'
 import { projects } from '../content.js'
 import { reveal } from './helpers.js'
+import { usePreview } from './PreviewContext.jsx'
+import { TryLive } from './SitePreview.jsx'
 import Shot from './Shot.jsx'
 import styles from './WorkReel.module.css'
 
@@ -9,6 +11,7 @@ const spring = { stiffness: 180, damping: 18, mass: 0.6 }
 // One project: a laptop with a phone leaning on it. Tilts toward the mouse.
 function ReelItem({ project, index }) {
   const reduceMotion = useReducedMotion()
+  const { open } = usePreview()
   const x = useMotionValue(0)
   const y = useMotionValue(0)
   const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [9, -9]), spring)
@@ -30,16 +33,9 @@ function ReelItem({ project, index }) {
 
   return (
     <motion.li className={`${styles.item} ${flip ? styles.flip : ''}`} {...reveal}>
-      <a
-        className={styles.link}
-        href={project.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        onPointerMove={handleMove}
-        onPointerLeave={reset}
-        onBlur={reset}
-      >
+      <div className={styles.link} onPointerMove={handleMove} onPointerLeave={reset} onBlur={reset}>
         <div className={styles.stage}>
+          {project.preview && <TryLive project={project} className={styles.try} />}
           <motion.div
             className={styles.devices}
             style={reduceMotion ? undefined : { rotateX, rotateY, transformPerspective: 1000 }}
@@ -69,14 +65,20 @@ function ReelItem({ project, index }) {
             </p>
             <h3 className={styles.name}>{project.name}</h3>
             <p className={styles.blurb}>{project.blurb}</p>
-            <span className={styles.cta}>
-              {project.cta}
-              <span className="sr-only"> (opens in a new tab)</span>
-              <span aria-hidden="true"> ↗</span>
-            </span>
+            {project.preview ? (
+              <button type="button" className={styles.cta} onClick={() => open(project)} aria-haspopup="dialog">
+                {project.cta} <span aria-hidden="true">→</span>
+              </button>
+            ) : (
+              <a className={styles.cta} href={project.url} target="_blank" rel="noopener noreferrer">
+                {project.cta}
+                <span className="sr-only"> (opens in a new tab)</span>
+                <span aria-hidden="true"> ↗</span>
+              </a>
+            )}
           </div>
         </div>
-      </a>
+      </div>
     </motion.li>
   )
 }

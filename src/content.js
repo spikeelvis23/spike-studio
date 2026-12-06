@@ -9,21 +9,22 @@ export const email = 'spikebusinessdev@gmail.com'
 
 // 1. HERO (top of the page)
 export const hero = {
-  headline: ['Sites that sell.', 'Built in 48 hours.'], // each item is its own line
-  line: 'Websites for Eugene businesses that work on every phone. You see a free mockup before you spend a dime.',
-  button: 'Get a free mockup',
+  headline: ['Your website, handled.', 'One monthly price.'], // each item is its own line
+  line: 'A custom site built in 48 hours, with hosting, updates and Google setup included. No big upfront bill. See a free mockup before you pay a dime.',
+  button: 'Get my free mockup',
+  secondary: 'See pricing', // text link that jumps down to the pricing section
   video: 'hero-loop.mp4', // file in /public. Until it exists, a cobalt gradient shows.
 }
 
 // 2. TICKER (the scrolling band)
-export const ticker = ['Eugene built', '48-hour sites', 'Free mockup first']
+export const ticker = ['$0 to start', 'Live in 48 hours', 'Updates included', 'Free mockup first', 'Built by a real person']
 
 // 3. ABOUT
 export const about = {
   heading: 'Hey, I’m Spike.',
   photo: 'spike.jpg', // file in /public
   lines: [
-    'I build websites for Eugene businesses. Pizza shops, barbers, ice cream windows, you name it.',
+    'I build websites for small businesses, wherever you are. Pizza shops, barbers, ice cream windows, you name it.',
     'You talk to the person actually building your site. That’s me. No call center, no “account manager.”',
     'Self taught and building in public, so you always see the work before you pay for it.',
   ],
@@ -35,6 +36,8 @@ export const about = {
 // Screenshots go in /public/work/. Name them like the "desktop" and "phone" values below.
 // Leave url as '' if there is no link yet. It shows "Link coming soon".
 // sample: true adds a "Sample concept" tag (for made-up businesses).
+// preview: true opens the site in a pop-up preview window instead of a new tab
+//   (only for pages inside this site, like /public/samples/).
 export const projects = [
   {
     name: 'Ferry Street Pizza',
@@ -46,6 +49,7 @@ export const projects = [
     phone: 'ferry-street-pizza-phone.jpg',
     color: '#1F4D3A',
     sample: true,
+    preview: true,
     reel: true,
   },
   {
@@ -58,6 +62,7 @@ export const projects = [
     phone: 'whiteaker-fade-phone.jpg',
     color: '#5B1420',
     sample: true,
+    preview: true,
     reel: true,
   },
   {
@@ -70,6 +75,7 @@ export const projects = [
     phone: 'skinner-scoop-phone.jpg',
     color: '#E0577F',
     sample: true,
+    preview: true,
     reel: true,
   },
   {
@@ -98,67 +104,11 @@ export const services = [
   { title: 'Online booking', text: 'Pick a service, pick a time, done. Fewer phone calls while your hands are busy.' },
   { title: 'Redesigns', text: 'Got a site from 2009 that zooms weird on phones? We can fix that.' },
   { title: 'Google Business setup', text: 'So you show up when somebody nearby searches “pizza near me” at 9pm.' },
-  { title: 'Site care', text: 'I host it, update it, and swap your holiday hours so you never think about it.' },
+  { title: 'Updates included', text: 'Hosting, security and your changes are part of the monthly price. New hours, new menu, done. You never think about it.' },
 ]
 
-// 7. PRICING
-export const pricing = [
-  {
-    name: 'Starter',
-    price: '$600',
-    per: 'one time',
-    pitch: 'A one page site that gets you found and gets you calls.',
-    features: ['Services or menu, hours, location', 'Click to call and directions', 'Built for phones first', 'Ready in 48 hours'],
-  },
-  {
-    name: 'Business',
-    price: '$1,200',
-    per: 'one time',
-    pitch: 'For shops that want orders and bookings coming in.',
-    features: ['Everything in Starter', 'Up to 5 pages', 'Pickup ordering or booking', 'Google Business Profile setup'],
-    highlight: 'The sweet spot',
-  },
-  {
-    name: 'Site care',
-    price: '$50',
-    per: 'per month',
-    pitch: 'I host it and keep it fresh so you never think about it.',
-    features: ['Hosting and domain handled', 'Menu, price and hours changes', 'Holiday hours and specials', 'Cancel any time'],
-  },
-]
-export const pricingNote = 'Free mockup first. Half to start, half when you love it.'
-
-// 8. FAQ
-export const faq = [
-  {
-    q: 'Do I need to know anything technical?',
-    a: 'Nope. If you can send a text with some photos, you’re overqualified. I handle the rest, domain included.',
-  },
-  {
-    q: '48 hours? For real?',
-    a: 'For real. The clock starts once I have your photos, menu or services, and hours. Still waiting on a logo from your cousin? The clock waits too.',
-  },
-  {
-    q: 'What if I hate the mockup?',
-    a: 'Then you say “no thanks” and we’re still cool. The mockup is free. You owe nothing.',
-  },
-  {
-    q: 'What do I pay up front?',
-    a: 'Zero for the mockup. If you go ahead, half to start and half when the site is done and you love it.',
-  },
-  {
-    q: 'Do I own the website?',
-    a: 'Yes. It’s yours. If you ever leave Site care, I hand over every file. No hostage situations.',
-  },
-  {
-    q: 'I already have a website. Can you help?',
-    a: 'Yep. I’ll rebuild it so it’s faster and actually works on phones. The mockup shows you the difference before you decide.',
-  },
-  {
-    q: 'Can customers order food or book appointments?',
-    a: 'Yes, on the Business plan. Orders and bookings come straight to you, without a delivery app taking a cut.',
-  },
-]
+// 7. PRICING  → lives in src/data/plans.js
+// 8. FAQ      → lives in src/data/faq.js
 
 // 9. CONTACT OVERLAY
 export const contact = {
@@ -187,4 +137,5 @@ export const socials = [
   { label: '@', name: 'Email Spike', color: '#14182B', url: '', email }, // uses the email at the top of this file
 ]
 
+export const footerLine = 'Got a business? Get it online for $0 down.'
 export const footerTagline = 'A Two Three Ventures company'

@@ -1,8 +1,8 @@
 import { useId, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { faq } from '../content.js'
+import { email } from '../content.js'
+import { faq, faqIntro } from '../data/faq.js'
 import { ease, reveal } from './helpers.js'
-import LetsTalkButton from './LetsTalkButton.jsx'
 import styles from './Faq.module.css'
 
 function Item({ q, a, isOpen, onToggle }) {
@@ -43,6 +43,93 @@ function Item({ q, a, isOpen, onToggle }) {
   )
 }
 
+// "Ask me anything" card. Sending opens the visitor's email app with the question filled in.
+function AskBox() {
+  const [message, setMessage] = useState('')
+  const [name, setName] = useState('')
+  const [from, setFrom] = useState('')
+  const [status, setStatus] = useState('')
+  const [error, setError] = useState('')
+
+  const handleSubmit = (event) => {
+    event.preventDefault()
+    if (!message.trim()) {
+      setStatus('')
+      setError('Type your question first.')
+      event.currentTarget.elements.question.focus()
+      return
+    }
+    setError('')
+    const signature = [name.trim() && `From: ${name.trim()}`, from.trim() && `Email: ${from.trim()}`].filter(Boolean).join('\n')
+    const body = signature ? `${message.trim()}\n\n${signature}` : message.trim()
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(faqIntro.askSubject)}&body=${encodeURIComponent(body)}`
+    setStatus(`Your email app should open. If it didn’t, email me at ${email}.`)
+  }
+
+  return (
+    <motion.form className={styles.ask} onSubmit={handleSubmit} noValidate aria-labelledby="ask-title" {...reveal}>
+      <h3 id="ask-title" className={styles.askTitle}>
+        {faqIntro.askTitle}
+      </h3>
+
+      <label className={styles.label} htmlFor="question">
+        {faqIntro.askLabel}
+      </label>
+      <textarea
+        id="question"
+        name="question"
+        className={styles.field}
+        rows={4}
+        value={message}
+        onChange={(e) => {
+          setMessage(e.target.value)
+          if (error) setError('')
+        }}
+        required
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? 'question-error' : undefined}
+      />
+      {error && (
+        <p id="question-error" className={styles.error}>
+          {error}
+        </p>
+      )}
+
+      <div className={styles.row}>
+        <div>
+          <label className={styles.label} htmlFor="ask-name">
+            Name <span className={styles.optional}>(optional)</span>
+          </label>
+          <input id="ask-name" className={styles.field} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
+        </div>
+        <div>
+          <label className={styles.label} htmlFor="ask-email">
+            Email <span className={styles.optional}>(optional)</span>
+          </label>
+          <input
+            id="ask-email"
+            type="email"
+            className={styles.field}
+            autoComplete="email"
+            value={from}
+            onChange={(e) => setFrom(e.target.value)}
+          />
+        </div>
+      </div>
+
+      <button type="submit" className={styles.send}>
+        {faqIntro.askButton}
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
+      <p className={styles.status} role="status" aria-live="polite">
+        {status}
+      </p>
+    </motion.form>
+  )
+}
+
 export default function Faq() {
   const [openIndex, setOpenIndex] = useState(0)
 
@@ -51,12 +138,9 @@ export default function Faq() {
       <div className={`container ${styles.grid}`}>
         <div className={styles.side}>
           <motion.h2 id="faq-title" className="section-title" {...reveal}>
-            Fair questions
+            {faqIntro.heading}
           </motion.h2>
-          <motion.div className={styles.sideBottom} {...reveal}>
-            <p>Still wondering about something? Just ask. I don’t bite, I build.</p>
-            <LetsTalkButton variant="ink" topic="A question" />
-          </motion.div>
+          <AskBox />
         </div>
         <ul className={styles.list}>
           {faq.map((item, i) => (

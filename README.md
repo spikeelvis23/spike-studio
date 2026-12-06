@@ -19,7 +19,10 @@ Open the link it prints (usually http://localhost:5173/spike-studio/). The page 
 
 ## Change any text
 
-**All the words on the site live in one file: `src/content.js`.**
+**Most of the words on the site live in `src/content.js`.** Two sections have their own files:
+
+- **Prices and plans:** `src/data/plans.js` (monthly price, yearly price, features, button words)
+- **FAQ questions:** `src/data/faq.js`
 
 1. Open `src/content.js`.
 2. Find the section you want (each one has a big number comment, like `// 7. PRICING`).
@@ -29,18 +32,15 @@ Open the link it prints (usually http://localhost:5173/spike-studio/). The page 
 Examples:
 
 ```js
-// Change a price
-price: '$400',   →   price: '$450',
-
 // Change the hero line
-line: 'Websites for Eugene businesses...',
+line: 'A custom site built in 48 hours...',
 ```
 
 **Apostrophes:** the text uses curly ones (`’`) so they don't break the quotes. If you type a normal `'` inside a line, the file breaks. Either copy a `’` from somewhere else in the file, or put a backslash in front: `don\'t`.
 
 ### Add an FAQ question
 
-Copy one block in the `faq` list, paste it under the last one, and change the words:
+Open `src/data/faq.js`. Copy one block in the `faq` list, paste it under the last one, and change the words:
 
 ```js
   {
@@ -87,6 +87,8 @@ While `url` is `''`, it shows "coming soon" and can't be clicked.
   },
 ```
 
+Add `preview: true,` to open it in the pop-up preview window (Desktop / Phone toggle) instead of a new tab. Only use it for pages inside this site, like the ones in `public/samples/`. Other websites usually block being shown inside a preview window.
+
 What each line means:
 
 | Line | What it does |
@@ -100,6 +102,7 @@ What each line means:
 | `color` | Placeholder color shown until the screenshot exists |
 | `reel` | `true` = also shows in the big work reel with phone + laptop mockups |
 | `sample` | Add `sample: true,` for made-up businesses. It shows a "Sample concept" tag. |
+| `preview` | Add `preview: true,` to open it in the pop-up preview window. |
 
 4. Save. The card shows up in the grid. The "Your business here" card always stays last.
 
@@ -127,11 +130,14 @@ GitHub rebuilds and republishes the site by itself in about a minute. You can wa
 ## Where things are
 
 ```
-src/content.js          ← all the words, prices, FAQ, project cards
+src/content.js          ← hero, ticker, about, project cards, footer words
+src/data/plans.js       ← pricing plans (monthly + yearly)
+src/data/faq.js         ← FAQ questions and the "Ask me anything" box words
 src/styles/global.css   ← brand colors and fonts (top of the file)
 src/components/         ← one file per section, plus its .module.css styles
 src/App.jsx             ← the order of the sections
 public/                 ← photo, video, screenshots, favicon
+public/samples/         ← the sample sites shown in the preview window
 ```
 
 ## Good to know

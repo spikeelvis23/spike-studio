@@ -6,11 +6,59 @@
   color: var(--tangerine);
 }
 
+.headLine {
+  display: block;
+}
+
 .note {
   margin-top: var(--s-5);
+  max-width: 56ch;
   font-size: 18px;
   line-height: 28px;
   color: var(--ink-soft);
+}
+
+/* Monthly / Yearly switch */
+.toggle {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+  margin-top: var(--s-6);
+  padding: var(--s-1);
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+}
+
+.toggleBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 48px;
+  padding: var(--s-2) var(--s-5);
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  transition:
+    background-color 0.3s var(--ease),
+    color 0.3s var(--ease);
+}
+
+.toggleOn {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.toggleNote {
+  padding: 2px var(--s-2);
+  background: var(--tangerine);
+  color: var(--ink);
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 16px;
 }
 
 .grid {
@@ -51,15 +99,45 @@
   font-weight: 700;
 }
 
+.nameRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+
 .name {
   font-size: 30px;
+}
+
+/* "Save $X" badge on the Yearly toggle */
+.save {
+  padding: var(--s-1) var(--s-3);
+  background: var(--cobalt);
+  color: var(--white);
+  border-radius: 999px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+}
+
+.hot .save {
+  background: var(--tangerine);
+  color: var(--ink);
 }
 
 .price {
   margin-top: var(--s-4);
   font-family: var(--font-head);
-  font-size: clamp(3.75rem, 14vw, 6rem);
+  font-size: clamp(3.25rem, 12vw, 5rem);
   line-height: 1;
+}
+
+.mo {
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 700;
 }
 
 .per {
@@ -112,9 +190,37 @@
   width: 100%;
 }
 
+/* "Rather own it outright?" line under the cards */
+.oneTime {
+  margin-top: var(--s-7);
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--ink-soft);
+}
+
+.askLink {
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid var(--tangerine);
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.askLink:hover {
+  color: var(--cobalt);
+}
+
 @media (min-width: 900px) {
   .grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: stretch;
+  }
+
+  /* Three cards side by side: smaller price so "$82.50/mo" fits */
+  .price {
+    font-size: clamp(2.75rem, 5vw, 4.5rem);
   }
 }

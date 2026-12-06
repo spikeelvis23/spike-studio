@@ -32,7 +32,13 @@
 }
 
 .stage {
+  position: relative;
   padding: var(--s-4) var(--s-5) var(--s-6) 0;
+}
+
+/* "Try it live" layer sits over the laptop and phone */
+.try {
+  border-radius: 16px;
 }
 
 .devices {
@@ -129,13 +135,19 @@
 .cta {
   display: inline-block;
   margin-top: var(--s-4);
+  padding: var(--s-2) 0 0;
+  background: none;
+  border: 0;
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
   font-weight: 700;
   color: var(--tangerine);
   border-bottom: 2px solid currentColor;
   transition: transform 0.3s var(--ease);
 }
 
-.link:hover .cta {
+.cta:hover {
   transform: translateX(4px);
 }
 
@@ -144,7 +156,7 @@
   transition: transform 0.5s var(--ease);
 }
 
-.link:focus-visible .stage {
+.link:focus-within .stage {
   transform: translateY(-8px);
 }
 
@@ -160,8 +172,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .link:hover .cta,
-  .link:focus-visible .stage {
+  .cta:hover,
+  .link:focus-within .stage {
     transform: none;
   }
 }
