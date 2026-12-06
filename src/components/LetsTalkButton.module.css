@@ -1,0 +1,86 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: 48px;
+  padding: var(--s-3) var(--s-5);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    transform 0.3s var(--ease),
+    background-color 0.3s var(--ease),
+    color 0.3s var(--ease);
+}
+
+.lg {
+  min-height: 56px;
+  padding: var(--s-4) var(--s-6);
+  font-size: 18px;
+  line-height: 28px;
+}
+
+.arrow {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.3s var(--ease);
+}
+
+.btn:hover .arrow {
+  transform: translateX(4px);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+/* Near-black text on tangerine keeps it readable */
+.tangerine {
+  background: var(--tangerine);
+  color: var(--ink);
+}
+
+.tangerine:hover {
+  background: #ff825c;
+}
+
+.ink {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.ink:hover {
+  background: #262b45;
+}
+
+.white {
+  background: var(--white);
+  color: var(--ink);
+}
+
+.outline {
+  background: transparent;
+  border-color: currentColor;
+}
+
+.outline:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover,
+  .btn:hover .arrow {
+    transform: none;
+  }
+}

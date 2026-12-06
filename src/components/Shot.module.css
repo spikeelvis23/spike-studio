@@ -1,0 +1,23 @@
+.img,
+.placeholder {
+  width: 100%;
+  height: 100%;
+}
+
+.img {
+  object-fit: cover;
+  object-position: top center;
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  padding: var(--s-3);
+  background: var(--c, var(--cobalt));
+  color: var(--white);
+  text-align: center;
+  font-family: var(--font-head);
+  text-transform: uppercase;
+  font-size: clamp(14px, 3vw, 28px);
+  line-height: 1;
+}

@@ -1,0 +1,70 @@
+.band {
+  background: var(--tangerine);
+  color: var(--ink);
+  overflow: hidden;
+  padding: var(--s-4) 0;
+  border-top: 3px solid var(--ink);
+  border-bottom: 3px solid var(--ink);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: slide 28s linear infinite;
+}
+
+.band:hover .track {
+  animation-play-state: paused;
+}
+
+.row {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  font-family: var(--font-head);
+  text-transform: uppercase;
+  font-size: clamp(1.5rem, 5vw, 3rem);
+  line-height: 1;
+}
+
+.dot {
+  padding: 0 0.5em;
+  color: var(--white);
+}
+
+/* 4 rows, so moving by a quarter of the track loops seamlessly */
+@keyframes slide {
+  to {
+    transform: translateX(-25%);
+  }
+}
+
+/* Less motion: stop scrolling and show the words once, centered */
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+    width: auto;
+    justify-content: center;
+  }
+
+  .row[aria-hidden] {
+    display: none;
+  }
+
+  .row {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0 var(--gutter);
+  }
+
+  .item:last-child .dot {
+    display: none;
+  }
+}

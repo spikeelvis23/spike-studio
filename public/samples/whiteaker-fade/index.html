@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whiteaker Fade Co.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: sharp, neighborhood, a little swagger.
+IDEA: a barbershop window with a spinning pole and a chalk price board.
+PICTURE: classic barber chair beside a spinning pole.
+COLOUR and TYPE: oxblood field, bone white, pole blue accent; Anton + Work Sans.
+LAYOUT: hero, booking widget (service → barber → time), price board, crew, visit, footer.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf8f3,#140b0d);--ink:light-dark(#1d1416,#f3ece6);--soft:light-dark(#62585a,#bdb2b0);
+--ox:light-dark(#5b1420,#3d0d16);--blue:#4aa3df;--line:light-dark(#e7ded6,#3a2328);--card:light-dark(#fff,#1e1215);--bone:#f6efe6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,50px);margin-bottom:12px}
+.band{padding:clamp(30px,5vw,68px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.demo{font-size:13px;text-align:center;padding:6px 12px;background:var(--blue);color:#0b1d2b}
+nav{position:sticky;top:0;z-index:5;background:var(--ox);color:var(--bone)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:12px max(5vw,16px)}
+.logo{font-family:Anton,sans-serif;font-size:22px;text-decoration:none;margin-right:auto;letter-spacing:.5px}
+nav a{color:inherit}nav a.l{text-decoration:none;font-weight:500;padding:10px 2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:6px;border:0;background:var(--blue);color:#0b1d2b;font:700 16px "Work Sans",sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.hero{background:var(--ox);color:var(--bone)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(46px,7vw,92px);text-transform:uppercase}
+.hero p{font-size:19px;max-width:34ch;opacity:.9;margin:18px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.art{aspect-ratio:1/1}.art svg{width:100%;height:100%;display:block}
+@media (prefers-reduced-motion:no-preference){.stripes{animation:spin 2.4s linear infinite}}
+@keyframes spin{from{transform:translateY(0)}to{transform:translateY(-48px)}}
+.book{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+.step{margin-bottom:26px}
+.step h3{font-size:22px;margin-bottom:10px}
+.step h3 span{color:var(--blue)}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{min-height:46px;padding:8px 16px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:500 15px "Work Sans",sans-serif;cursor:pointer;text-align:left}
+.opt small{display:block;color:var(--soft);font-size:13px}
+.opt[aria-pressed=true]{border-color:var(--ox);background:var(--ox);color:var(--bone)}
+.opt[aria-pressed=true] small{color:var(--bone);opacity:.8}
+:root[data-theme=dark] .opt[aria-pressed=true]{border-color:var(--blue)}
+.opt:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.summary{position:sticky;top:84px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:22px}
+.summary h3{font-size:26px;margin-bottom:12px}
+.summary dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:0 0 16px}
+.summary dt{color:var(--soft)}.summary dd{margin:0;font-weight:700;text-align:right}
+label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}
+input{width:100%;min-height:46px;font:16px "Work Sans",sans-serif;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.summary .btn{width:100%;margin-top:14px}
+.ok{margin-top:12px;padding:14px;border-radius:10px;background:light-dark(#e6f2fb,#132535);font-size:15px}
+.board{background:#22292a;color:#eef1ec;border-radius:16px;padding:clamp(22px,3vw,38px);border:10px solid #7a5434;box-shadow:inset 0 0 40px rgba(0,0,0,.35)}
+.board h2{color:#fff}
+.board table{width:100%;border-collapse:collapse;font-size:17px}
+.board td{padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.25)}
+.board td:last-child{text-align:right;white-space:nowrap;font-family:Anton,sans-serif;font-size:22px}
+.board td small{display:block;opacity:.7;font-size:14px}
+.crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.barber{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:22px}
+.face{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-family:Anton,sans-serif;font-size:28px;color:var(--bone);margin-bottom:12px}
+.barber h3{font-size:24px}.barber p{margin:6px 0 0;color:var(--soft)}
+.visit .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.visit h3{font-size:24px;margin-bottom:8px}
+.hours{width:100%;border-collapse:collapse;font-size:15px}
+.hours td{padding:6px 0;border-bottom:1px solid var(--line)}.hours td:last-child{text-align:right;white-space:nowrap}
+.hours tr.today td{font-weight:700;color:var(--ox)}
+:root[data-theme=dark] .hours tr.today td{color:var(--blue)}
+footer{background:var(--ox);color:var(--bone);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+@media (max-width:900px){.book,.visit .wrap{grid-template-columns:minmax(0,1fr)}.summary{position:static}.crew{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.hero .wrap{grid-template-columns:minmax(0,1fr)}nav a.l{display:none}}
+</style>
+</head>
+<body>
+<div class="demo">Sample website concept by Spike Kirumira. Whiteaker Fade Co. is a made-up business.</div>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top">WHITEAKER FADE CO.</a>
+    <a class="l" href="#book">Book</a>
+    <a class="l" href="#prices">Prices</a>
+    <a class="l" href="#crew">Barbers</a>
+    <a class="btn" href="#book">Book a chair</a>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Fresh cuts. No waiting around.</h1>
+      <p>Fades, tapers, beard work and hot-towel shaves in the Whiteaker. Pick your barber and your time in under a minute.</p>
+      <div class="cta">
+        <a class="btn" href="#book">Book now</a>
+        <a class="btn ghost" href="#prices">See prices</a>
+      </div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 500 500">
+        <defs>
+          <clipPath id="tube"><rect x="372" y="96" width="48" height="244" rx="8"/></clipPath>
+          <linearGradient id="seat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e14b5a"/><stop offset="1" stop-color="#9d1f2d"/></linearGradient>
+          <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d949a"/><stop offset=".5" stop-color="#f1f3f5"/><stop offset="1" stop-color="#7c8389"/></linearGradient>
+        </defs>
+        <ellipse cx="220" cy="452" rx="190" ry="20" fill="#000" opacity=".3"/>
+        <rect x="160" y="370" width="120" height="16" rx="8" fill="url(#chrome)"/>
+        <ellipse cx="220" cy="440" rx="96" ry="14" fill="url(#chrome)"/>
+        <rect x="208" y="380" width="24" height="60" fill="url(#chrome)"/>
+        <rect x="104" y="300" width="232" height="58" rx="22" fill="url(#seat)"/>
+        <rect x="128" y="132" width="184" height="186" rx="40" fill="url(#seat)"/>
+        <path d="M150 150 C170 140 270 140 290 150" stroke="#f08b95" stroke-width="6" fill="none" stroke-linecap="round" opacity=".6"/>
+        <rect x="160" y="96" width="120" height="40" rx="18" fill="#9d1f2d"/>
+        <rect x="84" y="270" width="40" height="22" rx="10" fill="url(#chrome)"/><rect x="316" y="270" width="40" height="22" rx="10" fill="url(#chrome)"/>
+        <rect x="70" y="250" width="70" height="26" rx="12" fill="#2b1a1d"/><rect x="300" y="250" width="70" height="26" rx="12" fill="#2b1a1d"/>
+        <rect x="190" y="358" width="60" height="16" rx="6" fill="#2b1a1d"/>
+        <rect x="380" y="70" width="32" height="30" rx="14" fill="url(#chrome)"/>
+        <rect x="380" y="336" width="32" height="30" rx="14" fill="url(#chrome)"/>
+        <rect x="372" y="96" width="48" height="244" rx="8" fill="#f6efe6"/>
+        <g clip-path="url(#tube)"><g class="stripes">
+          <path d="M340 120 l100 -60 v20 l-100 60z M340 168 l100 -60 v20 l-100 60z M340 216 l100 -60 v20 l-100 60z M340 264 l100 -60 v20 l-100 60z M340 312 l100 -60 v20 l-100 60z M340 360 l100 -60 v20 l-100 60z M340 408 l100 -60 v20 l-100 60z" fill="#d6283a"/>
+          <path d="M340 144 l100 -60 v10 l-100 60z M340 192 l100 -60 v10 l-100 60z M340 240 l100 -60 v10 l-100 60z M340 288 l100 -60 v10 l-100 60z M340 336 l100 -60 v10 l-100 60z M340 384 l100 -60 v10 l-100 60z" fill="#4aa3df"/>
+        </g></g>
+        <rect x="378" y="100" width="8" height="236" rx="4" fill="#fff" opacity=".45"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="book">
+  <div class="wrap">
+    <h2>Book your chair</h2>
+    <div class="book">
+      <div>
+        <div class="step"><h3><span>1.</span> Pick a service</h3><div class="opts" id="services"></div></div>
+        <div class="step"><h3><span>2.</span> Pick a barber</h3><div class="opts" id="barbers"></div></div>
+        <div class="step"><h3><span>3.</span> Pick a day</h3><div class="opts" id="days"></div></div>
+        <div class="step"><h3><span>4.</span> Pick a time</h3><div class="opts" id="times"></div></div>
+      </div>
+      <aside class="summary" aria-live="polite">
+        <h3>Your booking</h3>
+        <dl>
+          <dt>Service</dt><dd id="sService">–</dd>
+          <dt>Barber</dt><dd id="sBarber">–</dd>
+          <dt>When</dt><dd id="sWhen">–</dd>
+          <dt>Price</dt><dd id="sPrice">–</dd>
+        </dl>
+        <form id="bookForm" novalidate>
+          <label for="name">Your name</label><input id="name" autocomplete="name">
+          <label for="phone">Phone for a text reminder</label><input id="phone" type="tel" autocomplete="tel">
+          <button class="btn" type="submit" id="confirm" disabled>Confirm booking</button>
+        </form>
+        <div id="msg"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="prices" style="padding-top:0">
+  <div class="wrap board">
+    <h2>Price board</h2>
+    <table id="priceTable"></table>
+  </div>
+</section>
+
+<section class="band" id="crew" style="padding-top:0">
+  <div class="wrap">
+    <h2>The barbers</h2>
+    <div class="crew" id="crewCards"></div>
+  </div>
+</section>
+
+<section class="band visit">
+  <div class="wrap">
+    <div><h3>Hours</h3><table class="hours" id="hours"></table></div>
+    <div><h3>Find us</h3><p>Whiteaker Fade Co.<br>Whiteaker neighborhood, Eugene, OR</p><p>Walk-ins welcome when a chair is open. Bookings come first.</p></div>
+    <div><h3>Call or text</h3><p><b>(541) 555-0187</b></p><p>Running late? Text us and we'll hold your spot for 10 minutes.</p></div>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap"><span>© Whiteaker Fade Co. (sample concept)</span><span>Website by Spike Kirumira</span></div></footer>
+
+<script>
+{
+  const services = [
+    { name: "Classic cut", mins: 30, price: 30 },
+    { name: "Skin fade", mins: 45, price: 38 },
+    { name: "Cut + beard", mins: 60, price: 48 },
+    { name: "Beard trim", mins: 20, price: 18 },
+    { name: "Hot-towel shave", mins: 40, price: 35 },
+    { name: "Kids cut (12 & under)", mins: 25, price: 22 }
+  ];
+  const barbers = [
+    { name: "Dre", note: "Fades and designs", color: "#5b1420", days: [2, 3, 4, 5, 6] },
+    { name: "Mia", note: "Scissor cuts and tapers", color: "#2f6f9f", days: [2, 3, 5, 6, 0] },
+    { name: "Luis", note: "Beards and hot shaves", color: "#3d5a3a", days: [3, 4, 5, 6, 0] }
+  ];
+  const hours = [["Sunday", 10, 15], ["Monday", null, null], ["Tuesday", 9, 19], ["Wednesday", 9, 19], ["Thursday", 9, 19], ["Friday", 9, 20], ["Saturday", 8, 18]];
+  const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+  const pick = { service: null, barber: null, day: null, time: null };
+  const $ = (id) => document.getElementById(id);
+  const fmt = (h) => { const hr = Math.floor(h); const m = h % 1 ? ":30" : ":00"; return `${hr % 12 || 12}${m}${hr >= 12 ? "pm" : "am"}`; };
+
+  const makeOpt = (main, sub, pressed, onClick, disabled = false) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "opt";
+    b.setAttribute("aria-pressed", pressed ? "true" : "false");
+    b.disabled = disabled;
+    b.textContent = main;
+    if (sub) { const s = document.createElement("small"); s.textContent = sub; b.appendChild(s); }
+    b.addEventListener("click", onClick);
+    return b;
+  };
+
+  const next7 = () => {
+    const out = [];
+    const d = new Date();
+    for (let i = 0; i < 7; i++) {
+      const day = new Date(d.getFullYear(), d.getMonth(), d.getDate() + i);
+      out.push(day);
+    }
+    return out;
+  };
+
+  // A fixed "booked" pattern so the demo looks real
+  const isBooked = (dayDate, t) => ((dayDate.getDate() * 7 + t * 3) % 5) === 0;
+
+  const render = () => {
+    $("services").textContent = "";
+    services.forEach((s) => $("services").appendChild(makeOpt(s.name, `${s.mins} min · $${s.price}`, pick.service === s, () => { pick.service = s; render(); })));
+
+    $("barbers").textContent = "";
+    barbers.forEach((b) => $("barbers").appendChild(makeOpt(b.name, b.note, pick.barber === b, () => { pick.barber = b; pick.day = null; pick.time = null; render(); })));
+
+    $("days").textContent = "";
+    next7().forEach((d) => {
+      const [, open] = hours[d.getDay()];
+      const works = pick.barber ? pick.barber.days.includes(d.getDay()) : true;
+      const label = `${dayNames[d.getDay()]} ${d.getMonth() + 1}/${d.getDate()}`;
+      const same = pick.day && pick.day.getTime() === d.getTime();
+      $("days").appendChild(makeOpt(label, open === null ? "Closed" : works ? "" : "Off", same, () => { pick.day = d; pick.time = null; render(); }, open === null || !works));
+    });
+
+    $("times").textContent = "";
+    if (!pick.day) {
+      const p = document.createElement("p");
+      p.textContent = "Pick a day to see open times.";
+      p.style.color = "var(--soft)";
+      $("times").appendChild(p);
+    } else {
+      const [, open, close] = hours[pick.day.getDay()];
+      const now = new Date();
+      const isToday = pick.day.toDateString() === now.toDateString();
+      const nowH = now.getHours() + now.getMinutes() / 60;
+      for (let t = open; t < close; t += 0.5) {
+        const past = isToday && t <= nowH;
+        const booked = isBooked(pick.day, t);
+        $("times").appendChild(makeOpt(fmt(t), booked ? "Booked" : "", pick.time === t, () => { pick.time = t; render(); }, past || booked));
+      }
+    }
+
+    $("sService").textContent = pick.service ? pick.service.name : "–";
+    $("sBarber").textContent = pick.barber ? pick.barber.name : "–";
+    $("sWhen").textContent = pick.day && pick.time !== null ? `${dayNames[pick.day.getDay()]} ${pick.day.getMonth() + 1}/${pick.day.getDate()}, ${fmt(pick.time)}` : "–";
+    $("sPrice").textContent = pick.service ? `$${pick.service.price}` : "–";
+    $("confirm").disabled = !(pick.service && pick.barber && pick.day && pick.time !== null);
+  };
+
+  $("bookForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = $("name").value.trim();
+    const phone = $("phone").value.trim();
+    $("msg").textContent = "";
+    const note = document.createElement("div");
+    note.className = "ok";
+    note.textContent = !name || !phone
+      ? "Add your name and phone so we can text your reminder."
+      : `You're set, ${name}: ${pick.service.name} with ${pick.barber.name}, ${$("sWhen").textContent}. In a live version you'd get a text confirmation. This demo doesn't send anything.`;
+    $("msg").appendChild(note);
+  });
+
+  services.forEach((s) => {
+    const tr = document.createElement("tr");
+    const a = document.createElement("td");
+    a.textContent = s.name;
+    const small = document.createElement("small");
+    small.textContent = `About ${s.mins} minutes`;
+    a.appendChild(small);
+    const b = document.createElement("td");
+    b.textContent = `$${s.price}`;
+    tr.appendChild(a); tr.appendChild(b);
+    $("priceTable").appendChild(tr);
+  });
+
+  barbers.forEach((b) => {
+    const card = document.createElement("article");
+    card.className = "barber";
+    const face = document.createElement("div");
+    face.className = "face";
+    face.style.background = b.color;
+    face.textContent = b.name[0];
+    const h = document.createElement("h3"); h.textContent = b.name;
+    const p = document.createElement("p"); p.textContent = b.note;
+    const d = document.createElement("p"); d.textContent = `In the chair: ${b.days.map((x) => dayNames[x]).join(", ")}`;
+    card.appendChild(face); card.appendChild(h); card.appendChild(p); card.appendChild(d);
+    $("crewCards").appendChild(card);
+  });
+
+  const today = new Date().getDay();
+  hours.forEach(([day, o, c], i) => {
+    const tr = document.createElement("tr");
+    if (i === today) tr.className = "today";
+    const a = document.createElement("td"); a.textContent = day;
+    const b = document.createElement("td"); b.textContent = o === null ? "Closed" : `${fmt(o)} – ${fmt(c)}`;
+    tr.appendChild(a); tr.appendChild(b);
+    $("hours").appendChild(tr);
+  });
+
+  render();
+}
+</script>
+</body>
+</html>

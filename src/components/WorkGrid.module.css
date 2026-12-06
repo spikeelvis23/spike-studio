@@ -1,0 +1,153 @@
+.wrap {
+  background: var(--paper);
+}
+
+.grid {
+  margin: var(--s-7) 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--s-5);
+}
+
+.grid > li {
+  display: flex;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  text-align: left;
+  text-decoration: none;
+  background: var(--white);
+  border: 3px solid var(--ink);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    transform 0.3s var(--ease),
+    box-shadow 0.3s var(--ease);
+}
+
+a.card:hover,
+button.card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 6px 6px 0 var(--cobalt);
+}
+
+a.card:active,
+button.card:active {
+  transform: scale(0.98);
+}
+
+.static {
+  cursor: default;
+}
+
+.thumb {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 3px solid var(--ink);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  flex: 1;
+  padding: var(--s-5);
+}
+
+.kind {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--cobalt);
+}
+
+.tag {
+  padding: 2px var(--s-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+}
+
+.name {
+  font-size: clamp(1.5rem, 5vw, 1.875rem);
+}
+
+.blurb {
+  flex: 1;
+  color: var(--ink-soft);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.cta {
+  margin-top: var(--s-3);
+  font-weight: 700;
+}
+
+.soon {
+  margin-top: var(--s-3);
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+/* "Your business here" card */
+.yours {
+  background: var(--cobalt);
+  color: var(--white);
+  border-style: dashed;
+}
+
+.yours .kind,
+.yours .blurb {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.yours .cta {
+  color: var(--tangerine);
+}
+
+button.yours:hover {
+  box-shadow: 6px 6px 0 var(--tangerine);
+}
+
+.yoursMark {
+  aspect-ratio: 16 / 10;
+  display: grid;
+  place-items: center;
+  border-bottom: 3px dashed var(--ink);
+  font-family: var(--font-head);
+  font-size: clamp(5rem, 18vw, 8rem);
+  color: var(--tangerine);
+}
+
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.card:hover,
+  button.card:hover {
+    transform: none;
+  }
+}
