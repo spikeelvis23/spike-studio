@@ -1,65 +1,49 @@
-// PRICING PLANS
-// Change a price, a feature or a button label here and the pricing section updates.
-//   monthly:        price per month on the Monthly toggle
-//   yearly:         price for the whole year on the Yearly toggle (2 months free)
-//   yearlyPerMonth: what the yearly price works out to per month
-//   button:         the words on the plan's button
-//   highlight:      a little tag on top of the card (leave it out for no tag)
+// PRICING (3 tiers)
+// Change a price, a line or a button label here and the pricing section updates.
+
+// How many months are free when someone buys the full year.
+// 2 means they pay for 10 months and get 12. Change this one number to change the deal.
+export const MONTHS_FREE = 2
 
 export const pricingIntro = {
-  heading: ['One monthly price.', 'Everything handled.'], // each item is its own line
-  line: '$0 to start. Your first month is billed when you approve your site. 6 month minimum, then month to month.',
-  oneTime: 'Rather own it outright? One time builds start at $900.',
-  oneTimeButton: 'Ask me.',
+  heading: ['Three ways', 'to get online.'], // each item is its own line
+  line: 'Start monthly with $0 down, or have me build something bigger that you own outright.',
 }
 
-export const plans = [
-  {
-    name: 'Starter',
-    monthly: 99,
-    yearly: 990,
-    yearlyPerMonth: 82.5,
-    pitch: 'Get found and get calls.',
-    features: [
-      'One page site',
-      'Menu or services, hours, map',
-      'Click to call and directions',
-      'Hosting, domain and SSL included',
-      '2 updates a month',
-    ],
-    button: 'Start with Starter',
-  },
-  {
-    name: 'Business',
-    monthly: 179,
-    yearly: 1790,
-    yearlyPerMonth: 149,
-    pitch: 'Take orders and bookings online.',
-    features: [
-      'Everything in Starter',
-      'Up to 5 pages',
-      'Pickup ordering or online booking',
-      'Google Business Profile setup',
-      'Unlimited small updates',
-      '24 hour update turnaround',
-    ],
-    button: 'Get my free mockup',
-    highlight: 'Most popular',
-  },
-  {
-    name: 'Growth',
-    monthly: 299,
-    yearly: 2990,
-    yearlyPerMonth: 249,
-    pitch: 'Keep customers coming back.',
-    features: [
-      'Everything in Business',
-      'Monthly specials or promo page',
-      '4 Canva social graphics a month',
-      'Review request QR code and setup',
-      'Monthly Google post',
-      'Monthly traffic report',
-    ],
-    button: 'Let’s talk Growth',
-  },
-]
+// TIER 1: the main offer. All three monthly prices show inside this one card.
+export const monthlyTier = {
+  name: 'Monthly Website',
+  tag: 'Most popular',
+  pitch: 'Live in 48 hours. One low monthly price, with hosting and updates handled.',
+  options: [
+    { name: 'Starter', monthly: 99, pitch: 'One page site. Get found and get calls.' },
+    { name: 'Business', monthly: 179, pitch: 'Up to 5 pages, with pickup ordering or online booking.' },
+    { name: 'Pro', monthly: 299, pitch: 'Business plus a specials page, social graphics and monthly reports.' },
+  ],
+  includes: ['Hosting, domain and SSL included', 'Your updates done for you', 'Free mockup before you pay'],
+  fine: '$0 to start. First month billed when you approve your site. 6 month minimum, then month to month.',
+  button: 'Start my site',
+}
+
+// TIER 2: one time builds. Only "from" prices, never a maximum.
+export const buildTier = {
+  name: 'Small Business',
+  price: 'Starting at $2,000',
+  pitch: 'A bigger site you own outright. One build price, no monthly plan needed.',
+  examples: [
+    { name: 'Multi-page site', detail: 'About, services, gallery and contact pages', from: 2000 },
+    { name: 'Online ordering', detail: 'Menu, cart and pickup orders straight to you', from: 3000 },
+    { name: 'Online booking', detail: 'Services, staff and open time slots', from: 3500 },
+    { name: 'Ordering plus booking', detail: 'Both, plus specials and a promo page', from: 4500 },
+  ],
+  button: 'Get a quote',
+}
+
+// TIER 3: anything $5k and up goes to a free consultation. No price list.
+export const customTier = {
+  name: 'Custom / Growth',
+  range: 'Projects $5k – $30k+',
+  pitch: 'Online stores, member logins, custom tools and bigger builds. We start with a free call so the plan fits what you actually need.',
+  points: ['Custom features and integrations', 'Online stores and member areas', 'A plan and quote made for you'],
+  button: 'Book a free consultation',
+}

@@ -5,6 +5,8 @@
 //  See README.md for step-by-step help.
 // ─────────────────────────────────────────────────────────────
 
+import { samples } from './data/samples.js'
+
 export const email = 'spikebusinessdev@gmail.com'
 
 // 1. HERO (top of the page)
@@ -31,53 +33,13 @@ export const about = {
 }
 
 // 4 + 5. WORK
-// "reel: true" puts a project in the big work reel with phone + laptop mockups.
-// Every project shows in the grid.
-// Screenshots go in /public/work/. Name them like the "desktop" and "phone" values below.
+// The sample sites live in src/data/samples.js. Add new ones there.
+// Every project shows in the "More builds" grid. "reel: true" also puts it in the
+// big work reel with phone + laptop mockups.
+// Screenshots go in /public/work/. Name them like the "desktop" and "phone" values.
 // Leave url as '' if there is no link yet. It shows "Link coming soon".
-// sample: true adds a "Sample concept" tag (for made-up businesses).
-// preview: true opens the site in a pop-up preview window instead of a new tab
-//   (only for pages inside this site, like /public/samples/).
 export const projects = [
-  {
-    name: 'Ferry Street Pizza',
-    kind: 'Restaurant ordering',
-    blurb: 'Tabbed menu, live pickup order tray, and an “open now” badge that knows what day it is.',
-    url: `${import.meta.env.BASE_URL}samples/ferry-street-pizza/index.html`,
-    cta: 'View the live sample',
-    desktop: 'ferry-street-pizza-desktop.jpg',
-    phone: 'ferry-street-pizza-phone.jpg',
-    color: '#1F4D3A',
-    sample: true,
-    preview: true,
-    reel: true,
-  },
-  {
-    name: 'Whiteaker Fade Co.',
-    kind: 'Barber booking',
-    blurb: 'Pick a service, barber and time slot in under a minute, plus a chalkboard price list.',
-    url: `${import.meta.env.BASE_URL}samples/whiteaker-fade/index.html`,
-    cta: 'View the live sample',
-    desktop: 'whiteaker-fade-desktop.jpg',
-    phone: 'whiteaker-fade-phone.jpg',
-    color: '#5B1420',
-    sample: true,
-    preview: true,
-    reel: true,
-  },
-  {
-    name: 'Skinner Scoop',
-    kind: 'Ice cream ordering',
-    blurb: 'Build your own cone that stacks live on screen, with flavor filters and pickup ordering.',
-    url: `${import.meta.env.BASE_URL}samples/skinner-scoop/index.html`,
-    cta: 'View the live sample',
-    desktop: 'skinner-scoop-desktop.jpg',
-    phone: 'skinner-scoop-phone.jpg',
-    color: '#E0577F',
-    sample: true,
-    preview: true,
-    reel: true,
-  },
+  ...samples,
   {
     name: 'SweepGuard',
     kind: 'Chrome extension',
@@ -138,4 +100,13 @@ export const socials = [
 ]
 
 export const footerLine = 'Got a business? Get it online for $0 down.'
-export const footerTagline = 'A Two Three Ventures company'
+export const footerTagline = 'A 23 Ventures Media company'
+
+// 23 VENTURES MEDIA band (right after pricing)
+export const mediaBand = {
+  kicker: 'Powered by 23 Ventures Media',
+  heading: 'Launch loud.',
+  line: 'Every site can launch with promo content from 23 Ventures Media: social posts, a launch video and a media mix made for your new site.',
+  button: 'See 23VM Media Mixer',
+  url: 'https://claude.ai/artifact/Lb4U139xqGEysxnK2ZZ4SA',
+}

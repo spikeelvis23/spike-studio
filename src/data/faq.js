@@ -20,7 +20,7 @@ export const faq = [
   },
   {
     q: 'Why monthly instead of one big price?',
-    a: 'Most shops don’t want a $2,000 to $5,000 bill for a website. Monthly keeps it affordable, and it means I stay on the hook to keep your site fast, current and working.',
+    a: 'Most shops don’t want a $2,000+ bill up front for a website. Monthly keeps it affordable, and it means I stay on the hook to keep your site fast, current and working. Rather own a bigger build outright? Small Business builds start at $2,000.',
   },
   {
     q: 'How long do I have to stay?',
@@ -48,7 +48,7 @@ export const faq = [
   },
   {
     q: 'Can customers order food or book appointments?',
-    a: 'Yes, on Business and Growth. Orders and bookings come straight to you, with no delivery app taking a cut. You only pay the normal card processing fee.',
+    a: 'Yes, on the Business and Pro monthly plans, or as a Small Business build. Orders and bookings come straight to you, with no delivery app taking a cut. You only pay the normal card processing fee.',
   },
   {
     q: 'I already have a website. Can you help?',

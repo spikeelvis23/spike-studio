@@ -9,6 +9,7 @@ import WorkReel from './components/WorkReel.jsx'
 import WorkGrid from './components/WorkGrid.jsx'
 import Services from './components/Services.jsx'
 import Pricing from './components/Pricing.jsx'
+import MediaBand from './components/MediaBand.jsx'
 import Faq from './components/Faq.jsx'
 import SocialPit from './components/SocialPit.jsx'
 import ContactOverlay from './components/ContactOverlay.jsx'
@@ -35,6 +36,7 @@ export default function App() {
             <WorkGrid />
             <Services />
             <Pricing />
+            <MediaBand />
             <Faq />
             <SocialPit />
           </main>

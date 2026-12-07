@@ -19,9 +19,10 @@ Open the link it prints (usually http://localhost:5173/spike-studio/). The page 
 
 ## Change any text
 
-**Most of the words on the site live in `src/content.js`.** Two sections have their own files:
+**Most of the words on the site live in `src/content.js`.** These have their own files:
 
-- **Prices and plans:** `src/data/plans.js` (monthly price, yearly price, features, button words)
+- **Prices and plans:** `src/data/plans.js` (the 3 pricing tiers, button words, and `MONTHS_FREE` at the top for the full year deal)
+- **Sample sites:** `src/data/samples.js` (the "View the live sample" cards)
 - **FAQ questions:** `src/data/faq.js`
 
 1. Open `src/content.js`.
@@ -87,7 +88,7 @@ While `url` is `''`, it shows "coming soon" and can't be clicked.
   },
 ```
 
-Add `preview: true,` to open it in the pop-up preview window (Desktop / Phone toggle) instead of a new tab. Only use it for pages inside this site, like the ones in `public/samples/`. Other websites usually block being shown inside a preview window.
+**Sample sites go in `src/data/samples.js` instead.** They open in the pop-up preview window (Desktop / Phone toggle). The pop-up can't show claude.ai pages directly (claude.ai blocks that), so each sample needs a copy saved at `public/samples/<folder>/index.html`. Set `preview: copy('<folder>')` to show that copy, and `url` to the claude.ai link for the "Open in new tab" button.
 
 What each line means:
 
@@ -102,7 +103,7 @@ What each line means:
 | `color` | Placeholder color shown until the screenshot exists |
 | `reel` | `true` = also shows in the big work reel with phone + laptop mockups |
 | `sample` | Add `sample: true,` for made-up businesses. It shows a "Sample concept" tag. |
-| `preview` | Add `preview: true,` to open it in the pop-up preview window. |
+| `preview` | (samples only) the copy in `public/samples/` that the pop-up shows |
 
 4. Save. The card shows up in the grid. The "Your business here" card always stays last.
 
@@ -130,14 +131,15 @@ GitHub rebuilds and republishes the site by itself in about a minute. You can wa
 ## Where things are
 
 ```
-src/content.js          ← hero, ticker, about, project cards, footer words
-src/data/plans.js       ← pricing plans (monthly + yearly)
+src/content.js          ← hero, ticker, about, project cards, 23VM band, footer words
+src/data/samples.js     ← sample sites (pop-up preview + claude.ai link)
+src/data/plans.js       ← the 3 pricing tiers + MONTHS_FREE
 src/data/faq.js         ← FAQ questions and the "Ask me anything" box words
 src/styles/global.css   ← brand colors and fonts (top of the file)
 src/components/         ← one file per section, plus its .module.css styles
 src/App.jsx             ← the order of the sections
 public/                 ← photo, video, screenshots, favicon
-public/samples/         ← the sample sites shown in the preview window
+public/samples/         ← copies of the sample sites, shown in the preview window
 ```
 
 ## Good to know

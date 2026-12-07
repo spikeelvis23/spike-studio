@@ -1,0 +1,105 @@
+.band {
+  padding: var(--s-8) var(--gutter);
+  background: var(--cobalt);
+  color: var(--white);
+}
+
+.inner {
+  display: grid;
+  gap: var(--s-5);
+  align-items: center;
+}
+
+/* Big "23" block, like a logo stamp */
+.mark {
+  justify-self: start;
+  padding: var(--s-3) var(--s-4);
+  background: var(--tangerine);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: 6px 6px 0 var(--ink);
+  font-family: var(--font-head);
+  font-size: 48px;
+  line-height: 1;
+}
+
+.kicker {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--tangerine);
+}
+
+.title {
+  margin-top: var(--s-2);
+  font-size: clamp(2.25rem, 8vw, 3.5rem);
+}
+
+.line {
+  margin-top: var(--s-3);
+  max-width: 56ch;
+  font-size: 18px;
+  line-height: 28px;
+  opacity: 0.92;
+}
+
+/* Same shape as the site's other buttons, tangerine on cobalt */
+.btn {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 56px;
+  padding: var(--s-4) var(--s-6);
+  border-radius: 999px;
+  background: var(--tangerine);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 28px;
+  text-decoration: none;
+  transition:
+    transform 0.3s var(--ease),
+    background-color 0.3s var(--ease);
+}
+
+.btn svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.3s var(--ease);
+}
+
+.btn:hover {
+  background: #ff825c;
+  transform: translateY(-2px);
+}
+
+.btn:hover svg {
+  transform: translateX(4px);
+}
+
+.btn:focus-visible {
+  outline-color: var(--white);
+}
+
+@media (min-width: 900px) {
+  .inner {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: var(--s-7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn svg {
+    transition: none;
+  }
+
+  .btn:hover,
+  .btn:hover svg {
+    transform: none;
+  }
+}

@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spike Kirumira Websites</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: direct, local, confident — a neighbor who builds sites fast.
+IDEA: a Main Street of small shops whose windows light up as websites.
+PICTURE: three storefronts (pizza, barber, coffee) with glowing phone screens.
+COLOUR and TYPE: cobalt field, tangerine accent, white; Archivo Black + Inter.
+LAYOUT: hero street scene, sample work, pricing cards, process, FAQ, contact.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1530);--ink:light-dark(#14182b,#eef0fa);--soft:light-dark(#555b70,#b4b9d0);
+--blue:light-dark(#2348d1,#1b3399);--orange:#ff6a3d;--line:light-dark(#e4e6ef,#26305a);--card:light-dark(#f5f6fb,#161e40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,46px);margin-bottom:14px}
+.lead{font-size:18px;color:var(--soft);max-width:60ch;margin:0 0 28px}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:12px max(5vw,16px)}
+.logo{font-family:"Archivo Black",sans-serif;font-size:18px;text-decoration:none;color:#fff;margin-right:auto}
+nav a.l{color:#fff;text-decoration:none;font-weight:500;padding:10px 2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:12px;border:0;background:var(--orange);color:#1a0d06;font:700 16px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.hero{background:var(--blue);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,5.6vw,68px)}
+.hero p{font-size:19px;max-width:36ch;opacity:.92;margin:18px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:26px;font-weight:500;font-size:15px;opacity:.9;list-style:none;padding:0}
+.facts li::before{content:"✓ ";color:var(--orange);font-weight:700}
+.art{aspect-ratio:6/5}
+.art svg{width:100%;height:100%;display:block}
+@media (prefers-reduced-motion:no-preference){.screen{animation:glow 3s ease-in-out infinite alternate}.screen.b{animation-delay:1s}.screen.c{animation-delay:2s}}
+@keyframes glow{from{opacity:.75}to{opacity:1}}
+.work{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;background:var(--card);border-radius:24px;padding:clamp(20px,3vw,40px)}
+.mock{background:#1f4d3a;border-radius:16px;padding:18px;color:#f6f2e8;box-shadow:0 18px 40px rgba(20,24,43,.18)}
+.mock .bar{display:flex;gap:6px;margin-bottom:14px}.mock .bar i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.3)}
+.mock b{font-family:Georgia,serif;font-size:clamp(22px,3vw,30px);display:block;line-height:1.1}
+.mock .row{display:flex;justify-content:space-between;border-bottom:1px dashed rgba(255,255,255,.25);padding:8px 0;font-size:14px}
+.mock .pill{display:inline-block;background:#d6382c;color:#fff;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;margin-top:12px}
+.work ul{padding-left:20px;margin:14px 0 22px}
+.work li{margin:4px 0}
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.plan{border:2px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column}
+.plan.hot{border-color:var(--orange);position:relative}
+.plan.hot::after{content:"Most picked";position:absolute;top:-13px;left:22px;background:var(--orange);color:#1a0d06;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.plan h3{font-size:22px}
+.cost{font-family:"Archivo Black",sans-serif;font-size:clamp(36px,4vw,46px);margin:10px 0 2px;white-space:nowrap}
+.cost small{font-family:Inter,sans-serif;font-size:15px;color:var(--soft);font-weight:500}
+.plan p{color:var(--soft);margin:0 0 14px;font-size:15px}
+.plan ul{padding:0;margin:0 0 22px;list-style:none;flex:1}
+.plan li{padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.plan .btn{width:100%}
+.big{font-family:"Archivo Black",sans-serif;font-size:clamp(26px,3vw,32px);line-height:1.1;margin:10px 0 8px}
+.opts{list-style:none;padding:0;margin:0 0 14px}
+.opts li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;padding:10px 0;border-top:1px solid var(--line)}
+.opts b{font-size:16px}
+.opts .p{font-family:"Archivo Black",sans-serif;font-size:24px;white-space:nowrap}
+.opts .p small{font-family:Inter,sans-serif;font-size:14px;color:var(--soft);font-weight:500}
+.opts .s{flex-basis:100%;font-size:14px;color:var(--soft)}
+.save{display:inline-block;margin-left:6px;background:var(--orange);color:#1a0d06;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700}
+.from{font-weight:700;color:var(--blue);white-space:nowrap}
+.period{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border:2px solid var(--line);border-radius:999px;margin:4px 0 12px}
+.period button{min-height:40px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:inherit;font:700 14px Inter,sans-serif;cursor:pointer}
+.period button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.fine{font-size:13px;color:var(--soft);margin:0 0 14px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;background:var(--card);border-radius:18px;padding:22px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;font-family:"Archivo Black",sans-serif;margin-bottom:12px}
+.steps b{display:block;font-size:17px;margin-bottom:4px}
+.steps span{color:var(--soft);font-size:15px}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px;padding:14px 0;min-height:44px;list-style-position:outside}
+details p{margin:0 0 16px;color:var(--soft);max-width:70ch}
+.contact{background:var(--blue);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}
+.contact p{opacity:.92;font-size:18px}
+.email{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.email code{font:700 17px Inter,sans-serif;background:rgba(255,255,255,.14);padding:10px 14px;border-radius:10px;overflow-wrap:anywhere}
+form{background:var(--bg);color:var(--ink);border-radius:20px;padding:24px}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}
+input,select,textarea{width:100%;min-height:46px;font:16px Inter,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+form .btn{width:100%;margin-top:16px}
+.note{margin-top:14px;padding:14px;border-radius:12px;background:var(--card);font-size:15px;white-space:pre-wrap}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}
+.proj{border:2px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.proj .kind{font-size:13px;font-weight:700;color:var(--orange)}
+.proj h3{font-size:21px}
+.proj p{margin:0;color:var(--soft);font-size:15px;flex:1}
+.proj a,.proj .soon{margin-top:10px;font-weight:700;font-size:15px}
+.soon{color:var(--soft)}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.link{display:flex;flex-direction:column;gap:6px;padding:24px;border-radius:20px;background:var(--card);text-decoration:none;color:var(--ink);min-height:150px;border:2px solid transparent}
+a.link:hover{border-color:var(--blue)}
+.link .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--blue);color:#fff;font-family:"Archivo Black",sans-serif;font-size:18px;margin-bottom:6px}
+.link b{font-size:18px}
+.link span{color:var(--soft);font-size:15px}
+.link em{font-style:normal;font-weight:700;font-size:14px;color:var(--orange);margin-top:auto}
+.studio{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:28px;padding:22px;border-radius:20px;background:var(--blue);color:#fff}
+.studio .mark{font-family:"Archivo Black",sans-serif;font-size:34px;line-height:1;background:var(--orange);color:#1a0d06;border-radius:14px;padding:10px 14px}
+.studio p{margin:0;max-width:60ch;opacity:.92}
+@media (max-width:900px){.more,.links{grid-template-columns:minmax(0,1fr)}}
+footer{font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+@media (max-width:900px){.prices,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.work,.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.prices,.steps{grid-template-columns:minmax(0,1fr)}nav a.l{display:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top">Spike Kirumira</a>
+    <a class="l" href="#work">Work</a>
+    <a class="l" href="#pricing">Pricing</a>
+    <a class="l" href="#links">Follow</a>
+    <a class="l" href="#faq">FAQ</a>
+    <a class="btn" href="#contact">Free mockup</a>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Websites made for you, wherever you are, in 48 hours.</h1>
+      <p>Menus, hours, booking and pickup ordering on a fast site your customers can actually use on their phones.</p>
+      <div class="cta">
+        <a class="btn" href="#contact">Get a free mockup</a>
+        <a class="btn ghost" href="#pricing">See pricing</a>
+      </div>
+      <ul class="facts">
+        <li>$0 to start</li>
+        <li>Live in 48 hours</li>
+        <li>Based in Eugene, building anywhere</li>
+      </ul>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 600 500">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b62f0"/><stop offset="1" stop-color="#2348d1"/></linearGradient>
+          <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a3"/><stop offset="1" stop-color="#ffb26b"/></linearGradient>
+        </defs>
+        <rect width="600" height="500" fill="url(#sky)"/>
+        <circle cx="500" cy="80" r="34" fill="#ffd23f" opacity=".9"/>
+        <rect x="0" y="430" width="600" height="70" fill="#1a2f8f"/>
+        <rect x="0" y="424" width="600" height="10" fill="#c9cfe6"/>
+        <!-- shop 1: pizza -->
+        <rect x="30" y="200" width="170" height="226" fill="#d6382c"/>
+        <rect x="30" y="190" width="170" height="18" fill="#a92a20"/>
+        <path d="M30 250h170l-12 26H42z" fill="#fff"/><path d="M52 250h22l-4 26h-20zM96 250h22l-2 26h-22zM140 250h22l1 26h-22z" fill="#1f4d3a"/>
+        <rect x="46" y="292" width="88" height="96" rx="4" fill="url(#win)"/>
+        <rect x="146" y="300" width="40" height="126" fill="#7d1f17"/>
+        <text x="115" y="234" text-anchor="middle" font-family="Archivo Black,Impact,sans-serif" font-size="20" fill="#fff">PIZZA</text>
+        <!-- shop 2: barber -->
+        <rect x="215" y="150" width="170" height="276" fill="#f4f1ea"/>
+        <rect x="215" y="140" width="170" height="18" fill="#c9c2b2"/>
+        <rect x="231" y="270" width="96" height="110" rx="4" fill="url(#win)"/>
+        <rect x="337" y="296" width="36" height="130" fill="#14182b"/>
+        <rect x="350" y="200" width="14" height="56" rx="7" fill="#fff" stroke="#14182b" stroke-width="2"/>
+        <path d="M351 206l12 8M351 218l12 8M351 230l12 8M351 242l12 8" stroke="#d6382c" stroke-width="4"/>
+        <text x="282" y="190" text-anchor="middle" font-family="Archivo Black,Impact,sans-serif" font-size="20" fill="#14182b">BARBER</text>
+        <!-- shop 3: coffee -->
+        <rect x="400" y="220" width="170" height="206" fill="#1f4d3a"/>
+        <rect x="400" y="210" width="170" height="18" fill="#163528"/>
+        <rect x="416" y="300" width="90" height="90" rx="4" fill="url(#win)"/>
+        <rect x="516" y="310" width="40" height="116" fill="#0f2a1f"/>
+        <text x="485" y="262" text-anchor="middle" font-family="Archivo Black,Impact,sans-serif" font-size="20" fill="#f6f2e8">COFFEE</text>
+        <!-- phones -->
+        <g class="screen">
+          <rect x="70" y="300" width="42" height="74" rx="7" fill="#14182b"/><rect x="74" y="306" width="34" height="58" rx="3" fill="#fff"/>
+          <rect x="78" y="312" width="26" height="6" rx="2" fill="#d6382c"/><rect x="78" y="324" width="22" height="3" fill="#c9cfe6"/><rect x="78" y="332" width="26" height="3" fill="#c9cfe6"/><rect x="78" y="350" width="18" height="8" rx="4" fill="#ff6a3d"/>
+        </g>
+        <g class="screen b">
+          <rect x="258" y="284" width="42" height="74" rx="7" fill="#14182b"/><rect x="262" y="290" width="34" height="58" rx="3" fill="#fff"/>
+          <rect x="266" y="296" width="26" height="6" rx="2" fill="#14182b"/><rect x="266" y="308" width="22" height="3" fill="#c9cfe6"/><rect x="266" y="316" width="26" height="3" fill="#c9cfe6"/><rect x="266" y="334" width="18" height="8" rx="4" fill="#ff6a3d"/>
+        </g>
+        <g class="screen c">
+          <rect x="440" y="308" width="42" height="74" rx="7" fill="#14182b"/><rect x="444" y="314" width="34" height="58" rx="3" fill="#fff"/>
+          <rect x="448" y="320" width="26" height="6" rx="2" fill="#1f4d3a"/><rect x="448" y="332" width="22" height="3" fill="#c9cfe6"/><rect x="448" y="340" width="26" height="3" fill="#c9cfe6"/><rect x="448" y="358" width="18" height="8" rx="4" fill="#ff6a3d"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <h2>Sample work</h2>
+    <p class="lead">Every build starts with a free mockup made for your business, so you see it before you pay.</p>
+    <div class="work">
+      <div class="mock" aria-hidden="true">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <b>Wood-fired pizza, right off the river.</b>
+        <div class="row"><span>Margherita</span><span>$14</span></div>
+        <div class="row"><span>Ferry Street</span><span>$18</span></div>
+        <div class="row"><span>Valley Mushroom</span><span>$17</span></div>
+        <span class="pill">Place pickup order</span>
+      </div>
+      <div>
+        <h3>Ferry Street Pizza</h3>
+        <p>A sample restaurant site (made-up business) showing what a local spot can get:</p>
+        <ul>
+          <li>Menu with tabs that's easy to update</li>
+          <li>Pickup ordering, so customers skip delivery-app fees</li>
+          <li>"Open now" badge and hours that update by the day</li>
+          <li>Looks right on phones first</li>
+        </ul>
+        <a class="btn" href="https://claude.ai/artifact/KmeHnzxsSWuNtMsUU7qu55">View the live sample</a>
+      </div>
+    </div>
+    <div class="more" id="projects"></div>
+  </div>
+</section>
+
+<section class="band" id="links" style="padding-top:0">
+  <div class="wrap">
+    <h2>Find us online</h2>
+    <p class="lead">See more of the work, connect for business, and follow along as we build.</p>
+    <div class="links" id="linkCards"></div>
+    <div class="studio">
+      <span class="mark">23</span>
+      <p><b>23 Ventures Media</b> runs our social channels: new site launches, before-and-after makeovers, and tips for local businesses. Part of Two Three Ventures.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pricing">
+  <div class="wrap">
+    <h2>Three ways to get online</h2>
+    <p class="lead">Start monthly with $0 down, or have me build something bigger that you own outright.</p>
+    <div class="prices">
+      <div class="plan hot">
+        <h3>Monthly Website</h3>
+        <p>Live in 48 hours. One low monthly price, with hosting and updates handled.</p>
+        <div class="period" role="group" aria-label="Billing period">
+          <button type="button" data-period="monthly" aria-pressed="true">Monthly</button>
+          <button type="button" data-period="yearly" aria-pressed="false">Buy the full year</button>
+        </div>
+        <ul class="opts" id="monthlyOpts" aria-live="polite"></ul>
+        <p class="fine">$0 to start. First month billed when you approve your site. 6 month minimum, then month to month.</p>
+        <a class="btn" href="#contact" data-plan="Monthly Website">Start my site</a>
+      </div>
+      <div class="plan">
+        <h3>Small Business</h3>
+        <div class="big">Starting at $2,000</div>
+        <p>A bigger site you own outright. One build price, no monthly plan needed.</p>
+        <ul class="opts">
+          <li><b>Multi-page site</b><span class="from">from $2,000</span></li>
+          <li><b>Online ordering</b><span class="from">from $3,000</span></li>
+          <li><b>Online booking</b><span class="from">from $3,500</span></li>
+          <li><b>Ordering plus booking</b><span class="from">from $4,500</span></li>
+        </ul>
+        <a class="btn ghost" href="#contact" data-plan="Small Business build">Get a quote</a>
+      </div>
+      <div class="plan">
+        <h3>Custom / Growth</h3>
+        <div class="big">Projects $5k – $30k+</div>
+        <p>Online stores, member logins, custom tools and bigger builds. We start with a free call so the plan fits what you actually need.</p>
+        <ul>
+          <li>Custom features and integrations</li>
+          <li>Online stores and member areas</li>
+          <li>A plan and quote made for you</li>
+        </ul>
+        <a class="btn ghost" href="#contact" data-plan="Custom / Growth consultation">Book a free consultation</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><b>Quick chat</b><span>10 minutes on what you sell and who your customers are.</span></li>
+      <li><b>Free mockup</b><span>I send a preview of your homepage. No cost, no pressure.</span></li>
+      <li><b>Build in 48 hours</b><span>Send your photos and menu, and it's built. Still $0 so far.</span></li>
+      <li><b>Go live</b><span>Approve it and it goes live on your domain. Your first month is billed then.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>Do I need to know anything technical?</summary><p>No. You send photos, your menu or services, and your hours. I handle the rest, including the domain.</p></details>
+    <details><summary>Do I own the website?</summary><p>Your domain, logo, photos and words are always yours. On a monthly plan, the site files are yours after 12 months or if you buy it out. Small Business and Custom builds are yours outright.</p></details>
+    <details><summary>What if I already have a website?</summary><p>I can rebuild it so it's faster and works better on phones. The mockup shows you the difference before you decide.</p></details>
+    <details><summary>Can customers order food or book appointments?</summary><p>Yes, on the Business and Pro monthly plans, or as a Small Business build. Orders and bookings come straight to you, without a delivery app taking a cut.</p></details>
+    <details><summary>What do I need to pay up front?</summary><p>Nothing. I make a free mockup first. On a monthly plan, your first month is billed when you approve your site. Bigger builds start with a quote or a free consultation.</p></details>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Get your free mockup</h2>
+      <p>Tell me about your business and I'll send a homepage preview within 2 days. You don't pay a thing unless you want the full site.</p>
+      <div class="email">
+        <code>spikebusinessdev@gmail.com</code>
+        <button class="btn" type="button" id="copyEmail">Copy email</button>
+      </div>
+      <p id="copied" style="font-size:15px;min-height:1.5em"></p>
+    </div>
+    <form id="lead" novalidate>
+      <label for="biz">Business name</label>
+      <input id="biz" autocomplete="organization">
+      <label for="who">Your name</label>
+      <input id="who" autocomplete="name">
+      <label for="plan">What you're interested in</label>
+      <select id="plan">
+        <option>Not sure yet</option>
+        <option>Monthly Website</option>
+        <option>Small Business build</option>
+        <option>Custom / Growth consultation</option>
+      </select>
+      <label for="about">What do you sell?</label>
+      <textarea id="about"></textarea>
+      <button class="btn" type="submit">Write my request</button>
+      <div id="out"></div>
+    </form>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <span>© 2026 Spike Kirumira · Eugene, OR · A 23 Ventures Media company</span>
+    <span>spikebusinessdev@gmail.com</span>
+  </div>
+</footer>
+
+<script>
+{
+  const email = "spikebusinessdev@gmail.com";
+
+  // Add each new site we build here. Leave url empty to show "Link coming soon".
+  const projects = [
+    { kind: "Barber shop booking", name: "Noir & Blade", desc: "A dark, luxe grooming-house site with a filterable service menu, barber profiles, a photo gallery and a booking form.", url: "https://spikeelvis23.github.io/noir-and-blade/", cta: "View the live sample" },
+    { kind: "Ice cream ordering", name: "Skinner Scoop", desc: "Build-your-own cone that stacks live on screen, with flavor filters and pickup ordering.", url: "https://claude.ai/artifact/2siZ6KS379ytZ2yrfKsarY", cta: "View the live sample" },
+    { kind: "Restaurant direct ordering", name: "DirectPlate", desc: "Lets local restaurants take delivery orders directly, without the big apps taking a cut.", url: "https://github.com/spikeelvis23/directplate", cta: "See the code" },
+    { kind: "Chrome extension", name: "SweepGuard", desc: "A speed and security checkup for your laptop, with its own dashboard.", url: "", cta: "" },
+    { kind: "Next build", name: "Your business here", desc: "Get a free homepage mockup and see your site before you pay a dime.", url: "#contact", cta: "Claim a free mockup" }
+  ];
+
+  // Paste the real links here once the accounts are made.
+  const links = [
+    { ico: "</>", name: "Developer portfolio", desc: "Projects, code and skills.", url: "https://spikeelvis23.github.io" },
+    { ico: "in", name: "LinkedIn", desc: "Connect with Spike for business.", url: "" },
+    { ico: "23", name: "23 Ventures Media", desc: "Launches, makeovers and local business tips.", url: "" }
+  ];
+
+  // Monthly plans. MONTHS_FREE = months free when someone buys the full year.
+  const MONTHS_FREE = 2;
+  const monthlyPlans = [
+    { name: "Starter", monthly: 99, desc: "One page site. Get found and get calls." },
+    { name: "Business", monthly: 179, desc: "Up to 5 pages, with pickup ordering or online booking." },
+    { name: "Pro", monthly: 299, desc: "Business plus a specials page, social graphics and monthly reports." }
+  ];
+  const optsEl = document.getElementById("monthlyOpts");
+  const showPlans = (period) => {
+    const yearly = period === "yearly";
+    optsEl.textContent = "";
+    monthlyPlans.forEach((plan) => {
+      const li = document.createElement("li");
+      const name = document.createElement("b");
+      name.textContent = plan.name;
+      const price = document.createElement("span");
+      price.className = "p";
+      price.textContent = `$${(yearly ? plan.monthly * (12 - MONTHS_FREE) : plan.monthly).toLocaleString("en-US")}`;
+      const unit = document.createElement("small");
+      unit.textContent = yearly ? "/yr" : "/mo";
+      price.appendChild(unit);
+      const desc = document.createElement("span");
+      desc.className = "s";
+      desc.textContent = plan.desc;
+      if (yearly) {
+        const save = document.createElement("span");
+        save.className = "save";
+        save.textContent = `Save $${plan.monthly * MONTHS_FREE}`;
+        desc.appendChild(save);
+      }
+      li.appendChild(name);
+      li.appendChild(price);
+      li.appendChild(desc);
+      optsEl.appendChild(li);
+    });
+  };
+  document.querySelectorAll("[data-period]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-period]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      showPlans(btn.dataset.period);
+    });
+  });
+  showPlans("monthly");
+
+  const projectsEl = document.getElementById("projects");
+  projects.forEach((p) => {
+    const card = document.createElement("article");
+    card.className = "proj";
+    const kind = document.createElement("span");
+    kind.className = "kind";
+    kind.textContent = p.kind;
+    const title = document.createElement("h3");
+    title.textContent = p.name;
+    const desc = document.createElement("p");
+    desc.textContent = p.desc;
+    card.appendChild(kind);
+    card.appendChild(title);
+    card.appendChild(desc);
+    if (p.url) {
+      const a = document.createElement("a");
+      a.href = p.url;
+      a.textContent = `${p.cta} →`;
+      card.appendChild(a);
+    } else {
+      const soon = document.createElement("span");
+      soon.className = "soon";
+      soon.textContent = "Link coming soon";
+      card.appendChild(soon);
+    }
+    projectsEl.appendChild(card);
+  });
+
+  const linksEl = document.getElementById("linkCards");
+  links.forEach((l) => {
+    const card = document.createElement(l.url ? "a" : "div");
+    card.className = "link";
+    if (l.url) card.href = l.url;
+    const ico = document.createElement("span");
+    ico.className = "ico";
+    ico.textContent = l.ico;
+    const name = document.createElement("b");
+    name.textContent = l.name;
+    const desc = document.createElement("span");
+    desc.textContent = l.desc;
+    const tag = document.createElement("em");
+    tag.textContent = l.url ? "Visit →" : "Coming soon";
+    card.appendChild(ico);
+    card.appendChild(name);
+    card.appendChild(desc);
+    card.appendChild(tag);
+    linksEl.appendChild(card);
+  });
+  const copiedEl = document.getElementById("copied");
+  const planSelect = document.getElementById("plan");
+  const outEl = document.getElementById("out");
+
+  const copyText = async (text, doneMessage) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      copiedEl.textContent = doneMessage;
+    } catch {
+      copiedEl.textContent = `Copy this: ${email}`;
+    }
+  };
+
+  document.getElementById("copyEmail").addEventListener("click", () => {
+    copyText(email, "Email copied. Paste it into your mail app.");
+  });
+
+  document.querySelectorAll("[data-plan]").forEach((link) => {
+    link.addEventListener("click", () => {
+      planSelect.value = link.dataset.plan;
+    });
+  });
+
+  document.getElementById("lead").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const biz = document.getElementById("biz").value.trim() || "my business";
+    const who = document.getElementById("who").value.trim() || "";
+    const about = document.getElementById("about").value.trim();
+    const message = `Hi Spike, I'd like a free mockup for ${biz}.\nInterested in: ${planSelect.value}${about ? `\nWhat we sell: ${about}` : ""}${who ? `\n\n– ${who}` : ""}`;
+
+    outEl.textContent = "";
+    const note = document.createElement("div");
+    note.className = "note";
+    note.textContent = `${message}\n\nSend this to ${email}`;
+    const copyBtn = document.createElement("button");
+    copyBtn.className = "btn";
+    copyBtn.type = "button";
+    copyBtn.textContent = "Copy message";
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(message);
+        copyBtn.textContent = "Copied!";
+      } catch {
+        copyBtn.textContent = "Select the text above to copy";
+      }
+    });
+    outEl.appendChild(note);
+    outEl.appendChild(copyBtn);
+  });
+}
+</script>
+</body>
+</html>

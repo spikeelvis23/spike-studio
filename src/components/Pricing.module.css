@@ -23,7 +23,7 @@
   display: inline-flex;
   flex-wrap: wrap;
   gap: var(--s-1);
-  margin-top: var(--s-6);
+  margin-top: var(--s-5);
   padding: var(--s-1);
   border: 3px solid var(--ink);
   border-radius: 999px;
@@ -99,54 +99,8 @@
   font-weight: 700;
 }
 
-.nameRow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s-2);
-}
-
 .name {
   font-size: 30px;
-}
-
-/* "Save $X" badge on the Yearly toggle */
-.save {
-  padding: var(--s-1) var(--s-3);
-  background: var(--cobalt);
-  color: var(--white);
-  border-radius: 999px;
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 700;
-}
-
-.hot .save {
-  background: var(--tangerine);
-  color: var(--ink);
-}
-
-.price {
-  margin-top: var(--s-4);
-  font-family: var(--font-head);
-  font-size: clamp(3.25rem, 12vw, 5rem);
-  line-height: 1;
-}
-
-.mo {
-  font-family: var(--font-body);
-  font-size: 20px;
-  font-weight: 700;
-}
-
-.per {
-  display: block;
-  margin-top: var(--s-2);
-  font-family: var(--font-body);
-  font-size: 16px;
-  font-weight: 500;
-  opacity: 0.7;
 }
 
 .pitch {
@@ -190,27 +144,117 @@
   width: 100%;
 }
 
-/* "Rather own it outright?" line under the cards */
-.oneTime {
-  margin-top: var(--s-7);
+/* The Monthly / Yearly switch sits on the dark Tier 1 card */
+.hot .toggle {
+  border-color: var(--white);
+  background: transparent;
+}
+
+.hot .toggleOn {
+  background: var(--white);
+  color: var(--ink);
+}
+
+/* Starter / Business / Growth rows inside Tier 1 */
+.options,
+.examples {
+  margin: var(--s-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.option,
+.examples li {
+  padding: var(--s-4) 0;
+  border-top: 1px solid var(--line);
+}
+
+.hot .option {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.optionTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-1) var(--s-3);
+}
+
+.optionName,
+.exampleName {
+  font-weight: 700;
   font-size: 18px;
   line-height: 28px;
+}
+
+.optionPrice {
+  font-family: var(--font-head);
+  font-size: clamp(2rem, 8vw, 2.5rem);
+  line-height: 1;
+}
+
+.mo {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.optionPitch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  margin-top: var(--s-1);
+  font-size: 15px;
+  line-height: 22px;
+  opacity: 0.85;
+}
+
+/* "Save $X" pill on the full year prices */
+.save {
+  padding: 2px var(--s-2);
+  background: var(--tangerine);
+  color: var(--ink);
+  border-radius: 999px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+}
+
+/* "Starting at $2,000" and "Projects $5k – $30k+" */
+.bigLine {
+  margin-top: var(--s-4);
+  font-family: var(--font-head);
+  font-size: clamp(2rem, 8vw, 2.5rem);
+  line-height: 1.05;
+}
+
+.from {
+  font-weight: 700;
+  color: var(--cobalt);
+  white-space: nowrap;
+}
+
+.detail {
+  display: block;
+  margin-top: var(--s-1);
+  font-size: 15px;
+  line-height: 22px;
   color: var(--ink-soft);
 }
 
-.askLink {
-  min-height: 44px;
-  padding: 0;
-  background: none;
-  border: 0;
-  border-bottom: 2px solid var(--tangerine);
-  color: var(--ink);
-  font-weight: 700;
-  cursor: pointer;
+.examples {
+  flex: 1;
+  margin-bottom: var(--s-6);
 }
 
-.askLink:hover {
-  color: var(--cobalt);
+/* Small print under Tier 1 */
+.fine {
+  margin-bottom: var(--s-5);
+  font-size: 14px;
+  line-height: 20px;
+  opacity: 0.75;
 }
 
 @media (min-width: 900px) {
@@ -219,8 +263,4 @@
     align-items: stretch;
   }
 
-  /* Three cards side by side: smaller price so "$82.50/mo" fits */
-  .price {
-    font-size: clamp(2.75rem, 5vw, 4.5rem);
-  }
 }

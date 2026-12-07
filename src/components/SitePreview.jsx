@@ -36,7 +36,7 @@ export default function SitePreview() {
   const panel = useRef(null)
   const closeBtn = useRef(null)
   const isOpen = Boolean(project)
-  const loading = isOpen && loadedUrl !== project.url
+  const loading = isOpen && loadedUrl !== project.preview
 
   useEffect(() => {
     if (!isOpen) return undefined
@@ -58,13 +58,13 @@ export default function SitePreview() {
   // Safety net: on a slow connection, hide "Loading" after 6 seconds anyway.
   useEffect(() => {
     if (!loading) return undefined
-    const timer = setTimeout(() => setLoadedUrl(project.url), 6000)
+    const timer = setTimeout(() => setLoadedUrl(project.preview), 6000)
     return () => clearTimeout(timer)
   }, [loading, project])
 
   // Esc should still close it when you're clicking around inside the sample site.
   const handleFrameLoad = (event) => {
-    setLoadedUrl(project.url)
+    setLoadedUrl(project.preview)
     try {
       event.currentTarget.contentWindow.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') close()
@@ -150,9 +150,9 @@ export default function SitePreview() {
                   </div>
                 )}
                 <iframe
-                  key={project.url}
+                  key={project.preview}
                   className={styles.frame}
-                  src={project.url}
+                  src={project.preview}
                   title={`${project.name}, live sample site`}
                   onLoad={handleFrameLoad}
                 />
